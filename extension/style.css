@@ -1,0 +1,13 @@
+body{
+font-family:Arial;
+width:250px;
+padding:10px;
+}
+
+button{
+padding:8px;
+background:#2c7be5;
+color:white;
+border:none;
+cursor:pointer;
+}

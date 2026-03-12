@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Threat Detector",
+  "version": "1.0",
+
+  "permissions": [
+    "identity",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://www.googleapis.com/*",
+    "https://gmail.googleapis.com/*",
+    "http://localhost:5000/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+
+  "oauth2": {
+    "client_id": "908954522246-fm3ga8ah1piuvoie7khatsbo9q5uinlj.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly"
+    ]
+  },
+
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
